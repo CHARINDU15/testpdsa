@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: pdsa-backend
+  datasource:
+    url: jdbc:sqlite:file:../database/pdsa_game_system.db?busy_timeout=5000
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+      connection-init-sql: PRAGMA foreign_keys = ON
+  sql:
+    init:
+      mode: always
+      schema-locations:
+        - classpath:db/migration/V1__init_sqlite_schema.sql
+        - classpath:db/migration/V3__add_algorithm_solution_answers.sql
+        - classpath:db/migration/V4__add_minimum_cost_game_results.sql
+        - classpath:db/migration/V4__initialize_traffic_simulation_game.sql
+server:
+  port: 8080
